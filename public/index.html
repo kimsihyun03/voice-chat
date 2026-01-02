@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Voice Chat GPT</title>
+</head>
+<body>
+  <h1>Voice Chat GPT</h1>
+  <div id="chatBox" style="width:400px; height:300px; border:1px solid #ccc; overflow:auto; margin-bottom:10px;"></div>
+  <button id="start">Start Recording</button>
+  <button id="stop">Stop Recording</button>
+
+  <script>
+    const ws = new WebSocket("ws://localhost:3000");
+
+    function addMessage(role, text) {
+      const box = document.getElementById("chatBox");
+      const div = document.createElement("div");
+      div.innerHTML = `<b>${role}:</b> ${text}`;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    ws.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      if (data.type === "userText") addMessage("User", data.text);
+      if (data.type === "gpt") addMessage("GPT", data.text);
+    };
+
+    let mediaRecorder;
+    let audioChunks = [];
+
+    document.getElementById("start").onclick = async () => {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorder = new MediaRecorder(stream);
+
+      mediaRecorder.ondataavailable = (e) => audioChunks.push(e.data);
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(audioChunks, { type: "audio/wav" });
+        blob.arrayBuffer().then(buffer => ws.send(Buffer.from(buffer)));
+        audioChunks = [];
+      };
+
+      mediaRecorder.start();
+    };
+
+    document.getElementById("stop").onclick = () => mediaRecorder.stop();
+  </script>
+</body>
+</html>

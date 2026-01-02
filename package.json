@@ -1,0 +1,35 @@
+{
+  "name": "voice-chat",
+  "version": "1.0.0",
+  "description": "Node.js Voice Chat Server with WebSocket, RabbitMQ, STT/TTS, GPT integration",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "keywords": [
+    "chatgpt",
+    "voice",
+    "websocket",
+    "rabbitmq",
+    "stt",
+    "tts"
+  ],
+  "author": "Your Name",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "amqplib": "^0.10.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "express-fileupload": "^1.5.2",
+    "multer": "^2.0.2",
+    "mysql2": "^3.15.3",
+    "openai": "^4.24.0",
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}
